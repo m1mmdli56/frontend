@@ -50,6 +50,7 @@ p.lead {
     display: flex;
     gap: 12px;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 input.search,
@@ -68,6 +69,31 @@ select:focus {
     outline: none;
     border-color: var(--accent);
     color: #111;
+}
+
+/* --- Əlavə et düyməsi (Add Button) --- */
+button#addUser {
+    background: var(--accent);
+    color: #0b1220;
+    border: none;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-size: 14px;
+    box-shadow: 0 0 0 rgba(110, 231, 183, 0.4);
+}
+
+button#addUser:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 10px rgba(110, 231, 183, 0.4);
+    background: #8ff0c8;
+    color: #071023;
+}
+
+button#addUser:active {
+    transform: scale(0.97);
 }
 
 .grid {
@@ -152,6 +178,58 @@ select:focus {
     background: rgba(110, 231, 183, 0.25);
 }
 
+/* --- Düymələrin yerləşməsi (Profilə bax, Edit, Delete) --- */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.actions button,
+.actions a {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+/* Profilə bax düyməsi (yaşıl) */
+.actions .accent {
+    background: var(--accent);
+    color: #0b1220;
+    font-weight: 500;
+}
+
+.actions .accent:hover {
+    background: rgba(110, 231, 183, 0.25);
+}
+
+/* Edit düyməsi (sarı) */
+.actions .edit-btn {
+    background: rgba(255, 230, 0, 0.15);
+    color: #ffd600;
+    font-weight: 500;
+}
+
+.actions .edit-btn:hover {
+    background: rgba(255, 230, 0, 0.3);
+}
+
+/* Delete düyməsi (qırmızı) */
+.actions .delete-btn {
+    background: rgba(255, 0, 0, 0.15);
+    color: #ff7373;
+    font-weight: 500;
+}
+
+.actions .delete-btn:hover {
+    background: rgba(255, 0, 0, 0.3);
+}
+
 footer {
     margin-top: 40px;
     color: var(--muted);
@@ -170,7 +248,12 @@ footer {
     }
 
     input.search,
-    select {
+    select,
+    button#addUser {
         width: 100%;
+    }
+
+    .actions {
+        justify-content: center;
     }
 }
