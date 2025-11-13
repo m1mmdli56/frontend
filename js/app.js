@@ -122,20 +122,42 @@ async function handleDelete(e) {
   const id = card.dataset.id;
 
   Swal.fire({
-    title: "Are you sure?",
-    text: "You won't be able to revert this!",
+    title: "Əminsən?",
+    text: "Bu istifadəçi silinəcək və geri qaytarmaq mümkün olmayacaq!",
     icon: "warning",
     showCancelButton: true,
     confirmButtonColor: "#3085d6",
     cancelButtonColor: "#d33",
-    confirmButtonText: "Yes, delete it!",
-  }).then((result) => {
+    confirmButtonText: "Bəli, sil!",
+    cancelButtonText: "Xeyr, ləğv et",
+  }).then(async (result) => {
     if (result.isConfirmed) {
-      Swal.fire({
-        title: "Deleted!",
-        text: "Your file has been deleted.",
-        icon: "success",
-      });
+      try {
+        const response = await fetch(`${endpoint}/${id}`, {
+          method: "DELETE",
+        });
+
+        if (!response.ok)
+          throw new Error("Serverdə silmə zamanı xəta baş verdi");
+
+        // Lokal massivdən sil
+        usersData = usersData.filter((u) => u.id != id);
+
+        // Yenidən render et
+        renderUsers(usersData);
+
+        Swal.fire({
+          title: "Silindi!",
+          text: "İstifadəçi uğurla silindi.",
+          icon: "success",
+        });
+      } catch (error) {
+        Swal.fire({
+          title: "Xəta!",
+          text: error.message,
+          icon: "error",
+        });
+      }
     }
   });
 }
