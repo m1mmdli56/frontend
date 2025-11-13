@@ -7,15 +7,26 @@
     <link rel="stylesheet" href="./css/style.css" />
   </head>
   <body>
-    <input type="text" id="search" class="search" placeholder="Axtarış..." />
-    <select id="filter">
-      <option value="all">Hamısı</option>
-      <option value="young">Gənclər ( < 30 )</option>
-      <option value="adult">Yetkin (30+)</option>
-    </select>
-    <div id="users" class="grid"></div>
+    <div class="wrap">
+      <div class="controls">
+        <input
+          type="text"
+          id="search"
+          class="search"
+          placeholder="Axtarış..."
+        />
+        <select id="filter">
+          <option value="all">Hamısı</option>
+          <option value="young">Gənclər (&lt;30)</option>
+          <option value="adult">Yetkin (30+)</option>
+        </select>
+        <button id="addUser">+ Əlavə et</button>
+      </div>
 
-    <div id="users"></div>
+      <div id="users" class="grid"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="./js/app.js"></script>
   </body>
 </html>
